@@ -11,7 +11,7 @@ export default function MenuItem({ item }) {
           <p className="text-sm text-gray-600">{item.description}</p>
         </div>
         <div className="ml-4 text-right">
-          <div className="text-md font-bold">{item.price} SLL</div>
+          <div className="text-md font-bold">{item.price} Nle</div>
         </div>
       </div>
       <div className="flex items-center justify-between">

@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import MenuSection from './components/MenuSection'
 import Gallery from './components/Gallery'
+import ReviewsSection from './components/ReviewsSection'
 import Locations from './components/Locations'
 import Footer from './components/Footer'
 
@@ -21,6 +22,10 @@ export default function App() {
 
         <section id="gallery" className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
           <Gallery />
+        </section>
+
+        <section id="reviews" className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+          <ReviewsSection />
         </section>
 
         <section id="locations" className="mx-auto max-w-7xl px-6 py-16 lg:px-10">

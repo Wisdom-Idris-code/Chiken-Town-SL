@@ -42,7 +42,7 @@ export default function Hero() {
         >
           <div className="h-72 w-full overflow-hidden rounded-3xl shadow-soft md:h-96">
             <img
-              src="https://images.unsplash.com/photo-1604004432548-d2174f0875a5?auto=format&fit=crop&w=1200&q=80"
+              src="src/utils/chickentown-home.png"
               alt="Chicken Town hero"
               className="h-full w-full object-cover"
             />

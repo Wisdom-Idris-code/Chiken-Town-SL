@@ -43,6 +43,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 text-sm text-gray-500">© {new Date().getFullYear()} Chicken Town SL Ltd. All rights reserved.</div>
+        <div className="mt-8 text-sm text-gray-500"> Developed by Wisdom Idris, A passionate web developer. </div>
       </div>
     </footer>
   )
