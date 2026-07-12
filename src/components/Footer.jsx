@@ -43,8 +43,21 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 text-sm text-gray-500">© {new Date().getFullYear()} Chicken Town SL Ltd. All rights reserved.</div>
-        <div className="mt-8 text-sm text-gray-500"> Developed by Wisdom Idris, A passionate web developer. </div>
+        <div className="mt-8 text-sm text-gray-500">
+          Website designed & developed by{" "}
+          <a
+            href="https://wisdom-idris-code.github.io/My-Portfolio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-red-600 hover:text-red-700 hover:underline transition-colors"
+          >
+            Wisdom Idris
+          </a>
+        </div>
       </div>
     </footer>
+
   )
 }
+
+
