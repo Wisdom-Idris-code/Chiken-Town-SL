@@ -1,14 +1,16 @@
 import { motion } from 'framer-motion'
 import { Menu, X, Phone } from 'lucide-react'
 import { useState, useEffect } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { CHICKEN_TOWN_PHONE } from '../utils/whatsapp'
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Menu', href: '#menu' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Locations', href: '#locations' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', path: '/' },
+  { label: 'Menu', path: '/menu' },
+  { label: 'Gallery', path: '/gallery' },
+  { label: 'Locations', path: '/locations' },
+  { label: 'About', path: '/about' },
+  { label: 'Contact', path: '/contact' },
 ]
 
 export default function Navbar() {
@@ -21,7 +23,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const whatsAppUrl = 'https://wa.me/232392?text=Hello%20Chicken%20Town%20SL%2C%20I%20would%20like%20to%20order.'
+  const whatsAppUrl = `https://wa.me/${CHICKEN_TOWN_PHONE}?text=Hello%20Chicken%20Town%20SL%2C%20I%20would%20like%20to%20order.`
 
   return (
     <motion.header
@@ -32,24 +34,32 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <a href="#home" className="flex items-center gap-3 text-xl font-semibold text-brand-dark">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-red text-white shadow-soft">
+        <Link to="/" className="flex items-center gap-3 text-xl font-semibold text-brand-dark">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-red text-white shadow-soft font-bold">
             C
           </span>
           Chicken Town SL
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="text-sm font-medium text-[#444] transition hover:text-brand-red">
+            <NavLink
+              key={link.path}
+              to={link.path}
+              className={({ isActive }) =>
+                `text-sm font-medium transition ${
+                  isActive ? 'text-brand-red font-semibold' : 'text-[#444] hover:text-brand-red'
+                }`
+              }
+            >
               {link.label}
-            </a>
+            </NavLink>
           ))}
           <a
             href={whatsAppUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center rounded-full bg-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-red/20"
+            className="inline-flex items-center rounded-full bg-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-red/20 transition hover:bg-red-700 active:scale-95"
           >
             <Phone className="mr-2 h-4 w-4" />
             Order on WhatsApp
@@ -71,17 +81,29 @@ export default function Navbar() {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
         >
-          <div className="space-y-4 px-6 py-6">
+          <div className="space-y-3 px-6 py-6">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="block rounded-2xl px-4 py-3 text-base font-medium text-[#444] transition hover:bg-brand-light hover:text-brand-red">
+              <NavLink
+                key={link.path}
+                to={link.path}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) =>
+                  `block rounded-2xl px-4 py-3 text-base font-medium transition ${
+                    isActive
+                      ? 'bg-brand-light font-semibold text-brand-red'
+                      : 'text-[#444] hover:bg-brand-light hover:text-brand-red'
+                  }`
+                }
+              >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
             <a
               href={whatsAppUrl}
               target="_blank"
               rel="noreferrer"
-              className="block rounded-2xl bg-brand-red px-4 py-3 text-center text-base font-semibold text-white"
+              onClick={() => setOpen(false)}
+              className="block rounded-2xl bg-brand-red px-4 py-3 text-center text-base font-semibold text-white transition hover:bg-red-700"
             >
               Order on WhatsApp
             </a>

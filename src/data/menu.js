@@ -1,3 +1,9 @@
+import classicChickenImg from '../utils/classic-chicken.png'
+import shawarmaImg from '../utils/shawarma.png'
+import pizzaImg from '../utils/pizza.png'
+import jollofImg from '../utils/jollof.png'
+import drinkImg from '../utils/drink.png'
+
 export const menuItems = [
   {
     id: 1,
@@ -5,7 +11,7 @@ export const menuItems = [
     name: 'Classic Fried Chicken',
     description: 'Crispy seasoned chicken served with house sauce.',
     price: 80,
-    image: 'src/utils/classic-chicken.png',
+    image: classicChickenImg,
   },
   {
     id: 2,
@@ -21,7 +27,7 @@ export const menuItems = [
     name: 'Chicken Shawarma Wrap',
     description: 'Tender chicken, salad, and creamy chili sauce in warm wrap.',
     price: 150,
-    image: 'src/utils/shawarma.png',
+    image: shawarmaImg,
   },
   {
     id: 4,
@@ -29,7 +35,7 @@ export const menuItems = [
     name: 'Spicy Chicken Pizza',
     description: 'Loaded with chicken, peppers, and melted cheese.',
     price: 250,
-    image: 'src/utils/pizza.png',
+    image: pizzaImg,
   },
   {
     id: 5,
@@ -37,7 +43,7 @@ export const menuItems = [
     name: 'Jollof Rice Plate',
     description: 'Savor the rich and spicy chicken jollof with plantain.',
     price: 200,
-    image: 'src/utils/jollof.png',
+    image: jollofImg,
   },
   {
     id: 6,
@@ -45,6 +51,6 @@ export const menuItems = [
     name: 'Citrus Soda',
     description: 'Refreshing soda served ice cold with lemon.',
     price: 35,
-    image: 'src/utils/drink.png',
+    image: drinkImg,
   },
 ]
